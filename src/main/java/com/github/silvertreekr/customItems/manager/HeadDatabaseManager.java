@@ -17,7 +17,12 @@ public class HeadDatabaseManager implements Listener {
 
         if (Bukkit.getPluginManager().getPlugin("HeadDatabase") != null) {
             Bukkit.getPluginManager().registerEvents(this, plugin);
-            plugin.getSLF4JLogger().info("HeadDatabase에 연결 중...");
+            try {
+                this.api = new HeadDatabaseAPI();
+                plugin.getSLF4JLogger().info("HeadDatabase API를 생성자에서 즉시 로드하였습니다.");
+            } catch (Exception e) {
+                plugin.getSLF4JLogger().info("HeadDatabase가 아직 로딩 중입니다. 이벤트를 대기합니다...");
+            }
         } else {
             plugin.getSLF4JLogger().warn("HeadDatabase 플러그인을 찾을 수 없습니다.");
         }
@@ -26,7 +31,7 @@ public class HeadDatabaseManager implements Listener {
     @EventHandler
     public void onDatabaseLoad(DatabaseLoadEvent e) {
         this.api = new HeadDatabaseAPI();
-        plugin.getSLF4JLogger().info("HeadDatabase API를 성공적으로 로드하였습니다 !");
+        plugin.getSLF4JLogger().info("HeadDatabase API가 이벤트를 통해 새로고침 되었습니다 !");
     }
 
     public ItemStack getHead(String headID) {
