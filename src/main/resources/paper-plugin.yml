@@ -1,0 +1,5 @@
+name: CustomItems
+version: '1.0-SNAPSHOT'
+main: com.github.silvertreekr.customItems.CustomItems
+api-version: '1.21'
+authors: [ SilverTreeKR ]
