@@ -91,7 +91,7 @@ public enum BoxReward {
     MUZZI_ORANGE(ItemCategory.MUZZI, "71401", "【 장식 블럭 】 오렌지"),
     MUZZI_GRAPE(ItemCategory.MUZZI, "11", "【 장식 블럭 】 포도"),
     MUZZI_DRAGON_FRUIT(ItemCategory.MUZZI, "127296", "【 장식 블럭 】 용과"),
-    MUZZI_CHERRY(ItemCategory.MUZZI, "9127294", "【 장식 블럭 】 체리"),
+    MUZZI_CHERRY(ItemCategory.MUZZI, "127294", "【 장식 블럭 】 체리"),
     ;
 
     public enum ItemCategory {
