@@ -1,8 +1,8 @@
 package com.github.silvertreekr.customItems.events;
 
 import com.github.silvertreekr.customItems.CustomItems;
-import com.github.silvertreekr.customItems.models.BoxReward;
 import com.github.silvertreekr.customItems.models.CustomItem;
+import com.github.silvertreekr.customItems.models.Reward;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.Sound;
@@ -91,20 +91,20 @@ public class UseCustomItemEventListener implements Listener {
                     CustomItem.PATRON_DEFAULT_ETC_BOX.create(1)
             );
         } else if (isBoxOf(itemName, CustomItem.PATRON_DEFAULT_FOOD_BOX.create(1))) {
-            contents = BoxReward.createAllByCategory(BoxReward.ItemCategory.PATRON_FOOD, 1);
+            contents = Reward.createAllByCategory(Reward.ItemCategory.PATRON_FOOD, 1);
         } else if (isBoxOf(itemName, CustomItem.PATRON_DEFAULT_ORE_BOX.create(1))) {
-            contents = BoxReward.createAllByCategory(BoxReward.ItemCategory.PATRON_ORE,1);
+            contents = Reward.createAllByCategory(Reward.ItemCategory.PATRON_ORE,1);
         } else if (isBoxOf(itemName, CustomItem.PATRON_DEFAULT_BLOCK_BOX.create(1))) {
-            contents = BoxReward.createAllByCategory(BoxReward.ItemCategory.PATRON_BLOCK, 1);
+            contents = Reward.createAllByCategory(Reward.ItemCategory.PATRON_BLOCK, 1);
         } else if (isBoxOf(itemName, CustomItem.PATRON_DEFAULT_ETC_BOX.create(1))) {
-            contents = BoxReward.createAllByCategory(BoxReward.ItemCategory.PATRON_ETC, 1);
+            contents = Reward.createAllByCategory(Reward.ItemCategory.PATRON_ETC, 1);
         } else if (isBoxOf(itemName, CustomItem.AYA_PRESENT_BOX.create(1))) {
-            contents = BoxReward.createAllByCategory(BoxReward.ItemCategory.AYA, 1);
-            contents.add(BoxReward.AYA_BROWN_BAG.create(1));
+            contents = Reward.createAllByCategory(Reward.ItemCategory.AYA, 1);
+            contents.add(Reward.AYA_BROWN_BAG.create(1));
         } else if (isBoxOf(itemName, CustomItem.JONGSIK_PRESENT_BOX.create(1))) {
-            contents = BoxReward.createAllByCategory(BoxReward.ItemCategory.JONGSIK, 1);
+            contents = Reward.createAllByCategory(Reward.ItemCategory.JONGSIK, 1);
         } else if (isBoxOf(itemName, CustomItem.MUZZI_PRESENT_BOX.create(1))) {
-            contents = BoxReward.createAllByCategory(BoxReward.ItemCategory.MUZZI, 1);
+            contents = Reward.createAllByCategory(Reward.ItemCategory.MUZZI, 1);
         }
 
         if (contents == null || contents.isEmpty()) return;

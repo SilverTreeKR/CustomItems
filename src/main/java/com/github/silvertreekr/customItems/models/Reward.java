@@ -5,14 +5,21 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.TextDecoration;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import org.bukkit.Material;
+import org.bukkit.enchantments.Enchantment;
+import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
+import org.bukkit.inventory.meta.PotionMeta;
+import org.bukkit.inventory.meta.SkullMeta;
+import org.bukkit.potion.PotionEffect;
+import org.bukkit.potion.PotionEffectType;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Consumer;
 import java.util.function.Supplier;
 
-public enum BoxReward {
+public enum Reward {
     // PATRON_DEFAULT_FOOD_BOX
     PATRON_FOOD_HAMBURGER(ItemCategory.PATRON_FOOD, "20764", "【 장식 블럭 】 햄버거"),
     PATRON_FOOD_FRIES(ItemCategory.PATRON_FOOD, "124197", "【 장식 블럭 】 감자튀김"),
@@ -110,14 +117,14 @@ public enum BoxReward {
     private final Component displayName;
     private final List<String> lore;
 
-    BoxReward(ItemCategory category, String headId, String displayName) {
+    Reward(ItemCategory category, String headId, String displayName, Consumer<ItemMeta> metaConfigurator) {
         this.category = category;
         this.itemStackSupplier = () -> CustomItems.getHeadDatabaseManager().getHead(headId);
         this.displayName = MiniMessage.miniMessage().deserialize(displayName).decoration(TextDecoration.ITALIC, false);
         this.lore = null;
     }
 
-    BoxReward(ItemCategory category, Material material, String displayName) {
+    Reward(ItemCategory category, Material material, String displayName, Consumer<ItemMeta> metaConfigurator) {
         this.category = category;
         this.itemStackSupplier = () -> new ItemStack(material);
         this.displayName = MiniMessage.miniMessage().deserialize(displayName).decoration(TextDecoration.ITALIC, false);
@@ -162,7 +169,7 @@ public enum BoxReward {
     public static List<ItemStack> createAllByCategory(ItemCategory category, int amountEach) {
         List<ItemStack> resultList = new ArrayList<>();
 
-        for (BoxReward item : values()) {
+        for (Reward item : values()) {
             if (item.category != category) {
                 continue;
             }
