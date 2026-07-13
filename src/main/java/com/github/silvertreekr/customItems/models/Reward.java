@@ -152,9 +152,42 @@ public enum Reward {
         return itemStack;
     }
 
-                }
-                itemMeta.lore(loreComponents);
+    public ItemStack create(int amount, Player player) {
+        ItemStack itemStack = this.itemStackSupplier.get();
+
+        if (itemStack == null || itemStack.isEmpty()) {
+            CustomItems.getInstance().getSLF4JLogger().warn("아이템을 정상적으로 불러오지 못했습니다 !");
+            return new ItemStack(Material.PLAYER_HEAD);
+        }
+
+        // 머리 정보 치환
+        if (player != null && itemStack.getType() == Material.PLAYER_HEAD) {
+            if (itemStack.getItemMeta() instanceof SkullMeta skullMeta) {
+                skullMeta.setOwningPlayer(player);
+                itemStack.setItemMeta(skullMeta);
             }
+        }
+
+        ItemMeta itemMeta = itemStack.getItemMeta();
+        if (itemMeta != null) {
+            String playerName = (player != null) ? player.getName() : "";
+
+            // 이름 치환
+            String textName = MiniMessage.miniMessage().serialize(this.displayName).replace("%player%", playerName);
+            itemMeta.customName(MiniMessage.miniMessage().deserialize(textName).decoration(TextDecoration.ITALIC, false));
+
+            this.metaConfigurator.accept(itemMeta);
+
+            // 로어 치환
+            if (itemMeta.hasLore() && itemMeta.getLore() != null) {
+                List<Component> replacedLore = new ArrayList<>();
+                for (Component line : itemMeta.lore()) {
+                    String serializedLine = MiniMessage.miniMessage().serialize(line).replace("%player%", playerName);
+                    replacedLore.add(MiniMessage.miniMessage().deserialize(serializedLine).decoration(TextDecoration.ITALIC, false));
+                }
+                itemMeta.lore(replacedLore);
+            }
+
             itemStack.setItemMeta(itemMeta);
         }
         itemStack.setAmount(amount);
