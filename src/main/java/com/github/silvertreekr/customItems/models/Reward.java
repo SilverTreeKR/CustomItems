@@ -109,33 +109,27 @@ public enum Reward {
         AYA,
         JONGSIK,
         MUZZI,
+        PREFIX,
         ;
     }
 
     private final ItemCategory category;
     private final Supplier<ItemStack> itemStackSupplier;
     private final Component displayName;
-    private final List<String> lore;
+    private final Consumer<ItemMeta> metaConfigurator;
 
     Reward(ItemCategory category, String headId, String displayName, Consumer<ItemMeta> metaConfigurator) {
         this.category = category;
         this.itemStackSupplier = () -> CustomItems.getHeadDatabaseManager().getHead(headId);
         this.displayName = MiniMessage.miniMessage().deserialize(displayName).decoration(TextDecoration.ITALIC, false);
-        this.lore = null;
+        this.metaConfigurator = metaConfigurator;
     }
 
     Reward(ItemCategory category, Material material, String displayName, Consumer<ItemMeta> metaConfigurator) {
         this.category = category;
         this.itemStackSupplier = () -> new ItemStack(material);
         this.displayName = MiniMessage.miniMessage().deserialize(displayName).decoration(TextDecoration.ITALIC, false);
-        this.lore = null;
-    }
-
-    BoxReward(ItemCategory category, String headId, String displayName, List<String> lore) {
-        this.category = category;
-        this.itemStackSupplier = () -> CustomItems.getHeadDatabaseManager().getHead(headId);
-        this.displayName = MiniMessage.miniMessage().deserialize(displayName).decoration(TextDecoration.ITALIC, false);
-        this.lore = lore;
+        this.metaConfigurator = metaConfigurator;
     }
 
     public ItemStack create(int amount) {
@@ -150,12 +144,14 @@ public enum Reward {
         ItemMeta itemMeta = itemStack.getItemMeta();
         if (itemMeta != null) {
             itemMeta.customName(this.displayName);
-            if (this.lore != null) {
-                List<Component> loreComponents = new ArrayList<>();
-                for (String line : this.lore) {
-                    loreComponents.add(
-                            MiniMessage.miniMessage().deserialize(line).decoration(TextDecoration.ITALIC, false)
-                    );
+            this.metaConfigurator.accept(itemMeta);
+            itemStack.setItemMeta(itemMeta);
+        }
+        itemStack.setAmount(amount);
+
+        return itemStack;
+    }
+
                 }
                 itemMeta.lore(loreComponents);
             }
