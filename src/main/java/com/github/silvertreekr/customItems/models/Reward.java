@@ -121,6 +121,16 @@ public enum Reward {
     MUZZI_DRAGON_FRUIT(ItemCategory.MUZZI, "127296", "【 장식 블럭 】 용과", itemMeta -> {}),
     MUZZI_CHERRY(ItemCategory.MUZZI, "127294", "【 장식 블럭 】 체리", itemMeta -> {}),
 
+    // 쿠폰 : 0URM3M0R135N01
+    WATERMELON(ItemCategory.COUPON, "127298",
+            "【 장식 블럭 】 수박",
+            itemMeta -> {
+                itemMeta.lore(List.of(MiniMessage.miniMessage().deserialize(
+                        "<yellow>여름이었다."
+                ).decoration(TextDecoration.ITALIC,false)));
+            }
+    ),
+
     // 칭호 : 발설 금지
     DONT_MAKE_SOUND_REWARD(
             ItemCategory.PREFIX,
@@ -304,6 +314,7 @@ public enum Reward {
         JONGSIK,
         MUZZI,
         PREFIX,
+        COUPON,
         ;
     }
 
