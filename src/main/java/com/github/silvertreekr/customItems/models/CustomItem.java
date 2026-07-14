@@ -201,15 +201,16 @@ public enum CustomItem {
                 ).decoration(TextDecoration.ITALIC, false)));
             }
     ),
-    STOP_DEVELOP_REWARD(
-            Material.ELYTRA,
-            "<#B8860B><bold>【<gradient:#FFF9C4:#FFFFFF:#FFF9C4>보상</gradient>】</bold></#B8860B> <yellow>겉날개",
+
+    OUR_MEMORIES_NO1_REWARD(
+            "127298",
+            "【 장식 블럭 】 수박",
             itemMeta -> {
                 itemMeta.lore(List.of(MiniMessage.miniMessage().deserialize(
-                        "<yellow>여러분들이 그토록 염원하던 겉날개입니다."
-                ).decoration(TextDecoration.ITALIC, false)));
+                        "<yellow>여름이었다."
+                ).decoration(TextDecoration.ITALIC,false)));
             }
-    ),
+    )
     ;
 
     private final Supplier<ItemStack> itemStackSupplier;
