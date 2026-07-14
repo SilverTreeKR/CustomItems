@@ -229,12 +229,12 @@ public enum CustomItem {
 
     public ItemStack create(int amount) {
         ItemStack itemStack = this.itemStackSupplier.get();
-        ItemMeta itemMeta = itemStack.getItemMeta();
         if (itemStack == null | itemStack.isEmpty()) {
             CustomItems.getInstance().getSLF4JLogger().warn("머리 아이템을 정상적으로 불러오지 못했습니다 !");
             CustomItems.getInstance().getSLF4JLogger().warn("기본 아이템으로 대체합니다.");
             return new ItemStack(Material.PLAYER_HEAD);
         }
+        ItemMeta itemMeta = itemStack.getItemMeta();
 
         if (itemMeta != null) {
             itemMeta.customName(this.displayName);
