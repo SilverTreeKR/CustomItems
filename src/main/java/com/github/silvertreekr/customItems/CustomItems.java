@@ -1,5 +1,6 @@
 package com.github.silvertreekr.customItems;
 
+import com.github.silvertreekr.customItems.commands.GiveCommand;
 import com.github.silvertreekr.customItems.events.UseCustomItemEventListener;
 import com.github.silvertreekr.customItems.manager.HeadDatabaseManager;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -23,6 +24,7 @@ public final class CustomItems extends JavaPlugin {
         headDatabaseManager = new HeadDatabaseManager(this);
 
         new UseCustomItemEventListener(this);
+        new GiveCommand(this);
     }
 
     @Override
