@@ -373,7 +373,7 @@ public enum Reward {
             this.metaConfigurator.accept(itemMeta);
 
             // 로어 치환
-            if (itemMeta.hasLore() && itemMeta.getLore() != null) {
+            if (itemMeta.hasLore() && itemMeta.lore() != null) {
                 List<Component> replacedLore = new ArrayList<>();
                 for (Component line : itemMeta.lore()) {
                     String serializedLine = MiniMessage.miniMessage().serialize(line).replace("%player%", playerName);
