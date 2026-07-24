@@ -201,16 +201,6 @@ public enum CustomItem {
                 ).decoration(TextDecoration.ITALIC, false)));
             }
     ),
-
-    OUR_MEMORIES_NO1_REWARD(
-            "127298",
-            "【 장식 블럭 】 수박",
-            itemMeta -> {
-                itemMeta.lore(List.of(MiniMessage.miniMessage().deserialize(
-                        "<yellow>여름이었다."
-                ).decoration(TextDecoration.ITALIC,false)));
-            }
-    )
     ;
 
     private final Supplier<ItemStack> itemStackSupplier;
