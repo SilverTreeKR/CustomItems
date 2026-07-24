@@ -125,7 +125,7 @@ public enum Reward {
     DONT_MAKE_SOUND_REWARD(
             ItemCategory.PREFIX,
             Material.TOTEM_OF_UNDYING,
-            "【<gradient:#FFF9C4:#FFFFFF:#FFF9C4>보상</gradient>】</bold></#B8860B> <yellow>불사의 토템",
+            "<#B8860B><bold>【<gradient:#FFF9C4:#FFFFFF:#FFF9C4>보상</gradient>】</bold></#B8860B> <yellow>불사의 토템",
             itemMeta -> {
                 itemMeta.lore(List.of(MiniMessage.miniMessage().deserialize(
                         "<yellow>???: 영웅은 죽지 않아요 !"
