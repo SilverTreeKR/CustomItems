@@ -293,6 +293,29 @@ public enum Reward {
                 ).decoration(TextDecoration.ITALIC, false)));
             }
     ),
+
+    // 상점: 경험치 1000EX 쿠폰
+    SHOP_EXP_1000_COUPON(
+            ItemCategory.SHOP,
+            Material.BOOK,
+            "<#B8860B><bold>【<gradient:#FFF9C4:#FFFFFF:#FFF9C4>상점</gradient>】</bold></#B8860B> <gradient:#55FF55:#FFFFFF:#55FF55>경험치 1000EX 쿠폰</gradient>",
+            itemMeta -> {
+                List<Component> itemLore = new ArrayList<>();
+
+                itemLore.add(MiniMessage.miniMessage().deserialize(
+                        "<white>쿠폰을 사용하여 1000EX 만큼의 경험치를 획득합니다."
+                ).decoration(TextDecoration.ITALIC, false));
+                itemLore.add(MiniMessage.miniMessage().deserialize(
+                        "<red>해당 쿠폰은 수선 인첸트에 적용될 수 없습니다 !"
+                ).decoration(TextDecoration.ITALIC, false));
+                itemLore.add(MiniMessage.miniMessage().deserialize("").decoration(TextDecoration.ITALIC, false));
+                itemLore.add(MiniMessage.miniMessage().deserialize(
+                        "<bold><aqua>▶ 우클릭하여 사용"
+                ).decoration(TextDecoration.ITALIC, false));
+
+                itemMeta.lore(itemLore);
+            }
+    )
     ;
 
     public enum ItemCategory {
@@ -304,6 +327,7 @@ public enum Reward {
         JONGSIK,
         MUZZI,
         PREFIX,
+        SHOP,
         ;
     }
 
