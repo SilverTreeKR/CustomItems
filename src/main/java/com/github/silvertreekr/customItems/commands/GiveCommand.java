@@ -11,9 +11,27 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.jetbrains.annotations.NotNull;
 
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
+import java.util.Locale;
 
 public class GiveCommand extends BukkitCommand {
+    private static final List<String> COMPLETIONS;
+    static {
+        List<String> list = new ArrayList<>();
+        for (CustomItem item: CustomItem.values()) {
+            list.add(item.name());
+        }
+        for (Reward reward: Reward.values()) {
+            list.add(reward.name());
+        }
+        for (Reward.ItemCategory category: Reward.ItemCategory.values()) {
+            list.add(category.name());
+        }
+        COMPLETIONS = List.copyOf(list);
+    }
+
     public GiveCommand(@NotNull JavaPlugin plugin) {
         super("지급");
         setPermission("op");
@@ -71,5 +89,23 @@ public class GiveCommand extends BukkitCommand {
             }
             return false;
         }
+    }
+    // /지급 [대상 플레이어] [CustomItem/Reward/ItemCategory]
+    @Override
+    public @NotNull List<String> tabComplete(@NotNull CommandSender sender, @NotNull String alias, @NotNull String @NotNull [] args) throws IllegalArgumentException {
+        if (args.length == 1) {
+            return Bukkit.getOnlinePlayers().stream()
+                    .map(Player::getName)
+                    .filter(name -> name.toLowerCase()
+                            .startsWith(args[0].toLowerCase()))
+                    .toList();
+        }
+        if (args.length == 2) {
+            return COMPLETIONS.stream()
+                    .filter(name -> name.toLowerCase()
+                            .startsWith(args[1].toLowerCase()))
+                    .toList();
+        }
+        return Collections.emptyList();
     }
 }
