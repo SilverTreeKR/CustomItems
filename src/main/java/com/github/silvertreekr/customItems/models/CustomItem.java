@@ -126,72 +126,7 @@ public enum CustomItem {
                 itemMeta.lore(itemLore);
             }
     ),
-    AYA_PRESENT_BOX(
-            "49158",
-            "<gradient:#FF55FF:#9A5CC6:#FF55FF>아야님 전용 선물 상자</gradient>",
-            itemMeta -> {
-                List<Component> itemLore = new ArrayList<>();
 
-                itemLore.add(MiniMessage.miniMessage().deserialize(
-                        "<white>집 꾸미기를 좋아하는 아야님을 위해 운영진이 고심하여 고른 장식 블럭 8종이 들어있다."
-                ).decoration(TextDecoration.ITALIC, false));
-                itemLore.add(MiniMessage.miniMessage().deserialize(
-                        "<white>▶ 아이템 갯수 : 9개"
-                ).decoration(TextDecoration.ITALIC, false));
-                itemLore.add(MiniMessage.miniMessage().deserialize(
-                        ""
-                ).decoration(TextDecoration.ITALIC, false));
-                itemLore.add(MiniMessage.miniMessage().deserialize(
-                        "<bold><aqua>▶ 우클릭하여 사용"
-                ).decoration(TextDecoration.ITALIC, false));
-
-                itemMeta.lore(itemLore);
-            }
-    ),
-    JONGSIK_PRESENT_BOX(
-            "49158",
-            "<gradient:#A8FF78:#F7FF00:#A8FF78>종식님 전용 선물 상자</gradient>",
-            itemMeta -> {
-                List<Component> itemLore = new ArrayList<>();
-
-                itemLore.add(MiniMessage.miniMessage().deserialize(
-                        "<white>지하 세계에서 거주하는 종식님을 위해 운영진이 고심하여 고른 장식 블럭 8종이 들어있다."
-                ).decoration(TextDecoration.ITALIC, false));
-                itemLore.add(MiniMessage.miniMessage().deserialize(
-                        "<white>▶ 아이템 갯수 : 8개"
-                ).decoration(TextDecoration.ITALIC, false));
-                itemLore.add(MiniMessage.miniMessage().deserialize(
-                        ""
-                ).decoration(TextDecoration.ITALIC, false));
-                itemLore.add(MiniMessage.miniMessage().deserialize(
-                        "<bold><aqua>▶ 우클릭하여 사용"
-                ).decoration(TextDecoration.ITALIC, false));
-
-                itemMeta.lore(itemLore);
-            }
-    ),
-    MUZZI_PRESENT_BOX(
-            "49158",
-            "<gradient:#FFF59D:#FFFDE7:#FFF59D>무지님 전용 선물 상자</gradient>",
-            itemMeta -> {
-                List<Component> itemLore = new ArrayList<>();
-
-                itemLore.add(MiniMessage.miniMessage().deserialize(
-                        "<white>과일을 좋아하는 무지님을 위해 운영진이 고심하여 고른 장식 블럭 8종이 들어있다."
-                ).decoration(TextDecoration.ITALIC, false));
-                itemLore.add(MiniMessage.miniMessage().deserialize(
-                        "<white>▶ 아이템 갯수 : 8개"
-                ).decoration(TextDecoration.ITALIC, false));
-                itemLore.add(MiniMessage.miniMessage().deserialize(
-                        ""
-                ).decoration(TextDecoration.ITALIC, false));
-                itemLore.add(MiniMessage.miniMessage().deserialize(
-                        "<bold><aqua>▶ 우클릭하여 사용"
-                ).decoration(TextDecoration.ITALIC, false));
-
-                itemMeta.lore(itemLore);
-            }
-    ),
     GIM(
             Material.DRIED_KELP,
             "<#B8860B><bold>【<gradient:#FFF9C4:#FFFFFF:#FFF9C4>보상</gradient>】</bold></#B8860B> <reset><light_purple>김",

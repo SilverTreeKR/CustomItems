@@ -91,36 +91,6 @@ public enum Reward {
                             .decoration(TextDecoration.ITALIC, false)
             ))),
 
-    // AYA_PRESENT_BOX
-    AYA_GRILLED_CHICKEN(ItemCategory.AYA, "112410", "【 장식 블럭 】 구운 치킨", itemMeta -> {}),
-    AYA_CAKE(ItemCategory.AYA, "121397", "【 장식 블럭 】 케이크", itemMeta -> {}),
-    AYA_GRILLED_MEAT(ItemCategory.AYA, "66920", "【 장식 블럭 】 구운 고기", itemMeta -> {}),
-    AYA_SNOWMAN_FIGURE(ItemCategory.AYA, "42567", "【 장식 블럭 】 눈사람 피규어", itemMeta -> {}),
-    AYA_STRAWBERRY(ItemCategory.AYA, "4122", "【 장식 블럭 】 딸기", itemMeta -> {}),
-    AYA_BROWN_BAG(ItemCategory.AYA, "874", "【 장식 블럭 】 갈색 가방", itemMeta -> {}),
-    AYA_WATERMELON(ItemCategory.AYA, "127298", "【 장식 블럭 】 수박", itemMeta -> {}),
-    AYA_PENGUIN_FIGURE(ItemCategory.AYA, "126763", "【 장식 블럭 】 펭귄 옷을 입은 피규어", itemMeta -> {}),
-
-    // JONGSIK_PRESENT_BOX
-    JONGSIK_MONSTER_A(ItemCategory.JONGSIK, "116472", "【 장식 블럭 】 괴물A", itemMeta -> {}),
-    JONGSIK_MONSTER_B(ItemCategory.JONGSIK, "3013", "【 장식 블럭 】 괴물B", itemMeta -> {}),
-    JONGSIK_ROTTEN_HEROBRINE(ItemCategory.JONGSIK, "1439", "【 장식 블럭 】 썩은 히로빈", itemMeta -> {}),
-    JONGSIK_BROKEN_HEROBRINE(ItemCategory.JONGSIK, "111706", "【 장식 블럭 】 망가진 히로빈", itemMeta -> {}),
-    JONGSIK_BEHEADED_STEVE(ItemCategory.JONGSIK, "26678", "【 장식 블럭 】 참수된 스티브", itemMeta -> {}),
-    JONGSIK_DEAD_TROLL_FACE(ItemCategory.JONGSIK, "97511", "【 장식 블럭 】 죽은 트롤페이스", itemMeta -> {}),
-    JONGSIK_INFECTED_STEVE(ItemCategory.JONGSIK, "90680", "【 장식 블럭 】 감염된 스티브", itemMeta -> {}),
-    JONGSIK_MONSTER_C(ItemCategory.JONGSIK, "98283", "【 장식 블럭 】 괴물C", itemMeta -> {}),
-
-    // MUZZI_PRESENT_BOX
-    MUZZI_WATERMELON(ItemCategory.MUZZI, "127298", "【 장식 블럭 】 수박", itemMeta -> {}),
-    MUZZI_STRAWBERRY(ItemCategory.MUZZI, "4122", "【 장식 블럭 】 딸기", itemMeta -> {}),
-    MUZZI_PEACH(ItemCategory.MUZZI, "95650", "【 장식 블럭 】 복숭아", itemMeta -> {}),
-    MUZZI_PINEAPPLE(ItemCategory.MUZZI, "52706", "【 장식 블럭 】 파인애플", itemMeta -> {}),
-    MUZZI_ORANGE(ItemCategory.MUZZI, "71401", "【 장식 블럭 】 오렌지", itemMeta -> {}),
-    MUZZI_GRAPE(ItemCategory.MUZZI, "11", "【 장식 블럭 】 포도", itemMeta -> {}),
-    MUZZI_DRAGON_FRUIT(ItemCategory.MUZZI, "127296", "【 장식 블럭 】 용과", itemMeta -> {}),
-    MUZZI_CHERRY(ItemCategory.MUZZI, "127294", "【 장식 블럭 】 체리", itemMeta -> {}),
-
     // 칭호 : 발설 금지
     DONT_MAKE_SOUND_REWARD(
             ItemCategory.PREFIX,
@@ -323,9 +293,6 @@ public enum Reward {
         PATRON_ORE,
         PATRON_BLOCK,
         PATRON_ETC,
-        AYA,
-        JONGSIK,
-        MUZZI,
         PREFIX,
         SHOP,
         ;

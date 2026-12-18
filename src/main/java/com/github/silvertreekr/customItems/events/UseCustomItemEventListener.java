@@ -42,9 +42,6 @@ public class UseCustomItemEventListener implements Listener {
                 || matchesItem(itemName, CustomItem.PATRON_DEFAULT_ORE_BOX.create(1))
                 || matchesItem(itemName, CustomItem.PATRON_DEFAULT_BLOCK_BOX.create(1))
                 || matchesItem(itemName, CustomItem.PATRON_DEFAULT_ETC_BOX.create(1))
-                || matchesItem(itemName, CustomItem.AYA_PRESENT_BOX.create(1))
-                || matchesItem(itemName, CustomItem.JONGSIK_PRESENT_BOX.create(1))
-                || matchesItem(itemName, CustomItem.MUZZI_PRESENT_BOX.create(1))
         ) {
             event.setCancelled(true);
         }
@@ -91,13 +88,6 @@ public class UseCustomItemEventListener implements Listener {
             contents = Reward.createAllByCategory(Reward.ItemCategory.PATRON_BLOCK, 1);
         } else if (matchesItem(itemName, CustomItem.PATRON_DEFAULT_ETC_BOX.create(1))) {
             contents = Reward.createAllByCategory(Reward.ItemCategory.PATRON_ETC, 1);
-        } else if (matchesItem(itemName, CustomItem.AYA_PRESENT_BOX.create(1))) {
-            contents = Reward.createAllByCategory(Reward.ItemCategory.AYA, 1);
-            contents.add(Reward.AYA_BROWN_BAG.create(1));
-        } else if (matchesItem(itemName, CustomItem.JONGSIK_PRESENT_BOX.create(1))) {
-            contents = Reward.createAllByCategory(Reward.ItemCategory.JONGSIK, 1);
-        } else if (matchesItem(itemName, CustomItem.MUZZI_PRESENT_BOX.create(1))) {
-            contents = Reward.createAllByCategory(Reward.ItemCategory.MUZZI, 1);
         }
 
         if (contents == null || contents.isEmpty()) return;
