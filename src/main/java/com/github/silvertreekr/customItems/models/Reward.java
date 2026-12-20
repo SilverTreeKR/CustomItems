@@ -315,6 +315,18 @@ public enum Reward {
             }
     ),
 
+    // 칭호 : 늑구 주인
+    OWNER_OF_WOLF_REWARD(
+            ItemCategory.PREFIX,
+            Material.BONE,
+            "<#B8860B><bold>【<gradient:#FFF9C4:#FFFFFF:#FFF9C4>보상</gradient>】</bold></#B8860B> <yellow>늑구의 소중한 뼈다귀",
+            itemMeta -> {
+                itemMeta.lore(List.of(MiniMessage.miniMessage().deserialize(
+                        "<yellow>늑구가 당신을 주인으로 인정했습니다 !"
+                ).decoration(TextDecoration.ITALIC, false)));
+            }
+    ),
+
     // 상점: 경험치 1000EX 쿠폰
     SHOP_EXP_1000_COUPON(
             ItemCategory.SHOP,
