@@ -264,6 +264,19 @@ public enum Reward {
                 ).decoration(TextDecoration.ITALIC, false)));
             }
     ),
+    // 칭호 : 풍년의 손
+    HAND_OF_ABUNDANCE_REWARD(
+            ItemCategory.PREFIX,
+            Material.IRON_HOE,
+            "<#B8860B><bold>【<gradient:#FFF9C4:#FFFFFF:#FFF9C4>보상</gradient>】</bold></#B8860B> <white>철 괭이",
+            itemMeta -> {
+                itemMeta.lore(List.of(MiniMessage.miniMessage().deserialize(
+                        "<yellow>풍작을 기원하는 농부의 마음이 담겨있습니다."
+                ).decoration(TextDecoration.ITALIC, false)));
+                itemMeta.addEnchant(Enchantment.FORTUNE, 3 ,false);
+            }
+    ),
+
     // 상점: 경험치 1000EX 쿠폰
     SHOP_EXP_1000_COUPON(
             ItemCategory.SHOP,
