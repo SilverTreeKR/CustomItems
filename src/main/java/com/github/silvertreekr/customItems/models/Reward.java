@@ -134,7 +134,7 @@ public enum Reward {
     BUILDER_REWARD(
             ItemCategory.PREFIX,
             Material.SCAFFOLDING,
-            "<#B8860B><bold>【<gradient:#FFF9C4:#FFFFFF:#FFF9C4>보상</gradient>】</bold></#B8860B> <reset>비계",
+            "<#B8860B><bold>【<gradient:#FFF9C4:#FFFFFF:#FFF9C4>보상</gradient>】</bold></#B8860B> <white>비계",
             itemMeta -> {
                 itemMeta.lore(List.of(MiniMessage.miniMessage().deserialize(
                         "<yellow>사다리의 비교적 최신 버전 형태입니다."
@@ -147,7 +147,7 @@ public enum Reward {
     LANDLORD_REWARD(
             ItemCategory.PREFIX,
             Material.PAPER,
-            "<#B8860B><bold>【<gradient:#FFF9C4:#FFFFFF:#FFF9C4>보상</gradient>】</bold></#B8860B> <reset><yellow>땅 문서",
+            "<#B8860B><bold>【<gradient:#FFF9C4:#FFFFFF:#FFF9C4>보상</gradient>】</bold></#B8860B> <yellow>땅 문서",
             itemMeta -> {
                 List<Component> itemLore = new ArrayList<>();
 
@@ -166,7 +166,7 @@ public enum Reward {
     GAUDI_REWARD(
             ItemCategory.PREFIX,
             Material.SPONGE,
-            "<#B8860B><bold>【<gradient:#FFF9C4:#FFFFFF:#FFF9C4>보상</gradient>】</bold></#B8860B> <reset>스펀지",
+            "<#B8860B><bold>【<gradient:#FFF9C4:#FFFFFF:#FFF9C4>보상</gradient>】</bold></#B8860B> <white>스펀지",
             itemMeta -> {
                 itemMeta.lore(List.of(MiniMessage.miniMessage().deserialize(
                         "<yellow>흡수력이 매우 뛰어난 친구입니다 !"
@@ -178,7 +178,7 @@ public enum Reward {
     MATCH_GRIL_REWARD(
             ItemCategory.PREFIX,
             Material.REDSTONE,
-            "<#B8860B><bold>【<gradient:#FFF9C4:#FFFFFF:#FFF9C4>보상</gradient>】</bold></#B8860B> <reset>레드스톤 가루",
+            "<#B8860B><bold>【<gradient:#FFF9C4:#FFFFFF:#FFF9C4>보상</gradient>】</bold></#B8860B> <white>레드스톤 가루",
             itemMeta -> {
                 itemMeta.lore(List.of(MiniMessage.miniMessage().deserialize(
                         "<yellow>절대 피가 아닙니다 !"
@@ -190,7 +190,7 @@ public enum Reward {
     KOPI_LUWAK_REWARD(
             ItemCategory.PREFIX,
             Material.POTION,
-            "<#B8860B><bold>【<gradient:#FFF9C4:#FFFFFF:#FFF9C4>보상</gradient>】</bold></#B8860B> <reset>루왁 커피",
+            "<#B8860B><bold>【<gradient:#FFF9C4:#FFFFFF:#FFF9C4>보상</gradient>】</bold></#B8860B> <yellow>루왁 커피",
             itemMeta -> {
                 itemMeta.lore(List.of(MiniMessage.miniMessage().deserialize(
                         "<yellow>어떤 놈이 내렸는지는 몰라도 매우 쓰다."
@@ -205,7 +205,7 @@ public enum Reward {
     LAVA_CHICKEN_REWARD(
             ItemCategory.PREFIX,
             Material.POTION,
-            "<#B8860B><bold>【<gradient:#FFF9C4:#FFFFFF:#FFF9C4>보상</gradient>】</bold></#B8860B> <reset>화염 저항의 물약",
+            "<#B8860B><bold>【<gradient:#FFF9C4:#FFFFFF:#FFF9C4>보상</gradient>】</bold></#B8860B> <white>화염 저항의 물약",
             itemMeta -> {
                 itemMeta.lore(List.of(MiniMessage.miniMessage().deserialize(
                         "<yellow>오렌지 맛이 날거 같지만, 사실 딸기 맛이 납니다 !"
@@ -221,7 +221,7 @@ public enum Reward {
     WANT_TO_BE_KAISA_REWARD(
             ItemCategory.PREFIX,
             Material.PLAYER_HEAD,
-            "<#B8860B><bold>【<gradient:#FFF9C4:#FFFFFF:#FFF9C4>보상</gradient>】</bold></#B8860B> <reset>%player%의 머리",
+            "<#B8860B><bold>【<gradient:#FFF9C4:#FFFFFF:#FFF9C4>보상</gradient>】</bold></#B8860B> <yellow>%player%의 머리",
             itemMeta -> {
                 itemMeta.lore(List.of(MiniMessage.miniMessage().deserialize(
                         "<yellow>본인 머리를 헌팅 트로피로 두기엔 너무 마니악하지 않나?"
@@ -242,10 +242,11 @@ public enum Reward {
     ),
 
     // 칭호 : 첫걸음
+    // 이하 2개 항목 지급
     FIRST_STEP_BREAD_REWARD(
             ItemCategory.PREFIX,
             Material.BREAD,
-            "<#B8860B><bold>【<gradient:#FFF9C4:#FFFFFF:#FFF9C4>보상</gradient>】</bold></#B8860B> <reset>빵",
+            "<#B8860B><bold>【<gradient:#FFF9C4:#FFFFFF:#FFF9C4>보상</gradient>】</bold></#B8860B> <white>빵",
             itemMeta -> {
                 itemMeta.lore(List.of(MiniMessage.miniMessage().deserialize(
                         "<yellow>조금 딱딱하지만 포근함이 느껴지는 빵이다."
@@ -256,14 +257,13 @@ public enum Reward {
     FIRST_STEP_TORCH_REWARD(
             ItemCategory.PREFIX,
             Material.TORCH,
-            "<#B8860B><bold>【<gradient:#FFF9C4:#FFFFFF:#FFF9C4>보상</gradient>】</bold></#B8860B> <reset>횃불",
+            "<#B8860B><bold>【<gradient:#FFF9C4:#FFFFFF:#FFF9C4>보상</gradient>】</bold></#B8860B> <white>횃불",
             itemMeta -> {
                 itemMeta.lore(List.of(MiniMessage.miniMessage().deserialize(
                         "<yellow>동굴을 탐험할 때 유용할 것 같다."
                 ).decoration(TextDecoration.ITALIC, false)));
             }
     ),
-
     // 상점: 경험치 1000EX 쿠폰
     SHOP_EXP_1000_COUPON(
             ItemCategory.SHOP,
