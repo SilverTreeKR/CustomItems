@@ -277,6 +277,19 @@ public enum Reward {
             }
     ),
 
+    // 칭호 : 초보 낚시꾼
+    NEWBIE_FISHERMAN_REWARD(
+            ItemCategory.PREFIX,
+            Material.FISHING_ROD,
+            "<#B8860B><bold>【<gradient:#FFF9C4:#FFFFFF:#FFF9C4>보상</gradient>】</bold></#B8860B> <white>낚싯대",
+            itemMeta -> {
+                itemMeta.lore(List.of(MiniMessage.miniMessage().deserialize(
+                        "<yellow>초보 낚시꾼이 사용하기에는 안성맞춤입니다."
+                ).decoration(TextDecoration.ITALIC, false)));
+                itemMeta.addEnchant(Enchantment.LURE, 1 ,false);
+            }
+    ),
+
     // 상점: 경험치 1000EX 쿠폰
     SHOP_EXP_1000_COUPON(
             ItemCategory.SHOP,
