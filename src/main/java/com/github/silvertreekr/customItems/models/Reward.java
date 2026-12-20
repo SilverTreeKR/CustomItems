@@ -303,6 +303,18 @@ public enum Reward {
             }
     ),
 
+    // 칭호 : 강태공
+    PRO_FISHERMAN_REWARD(
+            ItemCategory.PREFIX,
+            Material.NAME_TAG,
+            "<#B8860B><bold>【<gradient:#FFF9C4:#FFFFFF:#FFF9C4>보상</gradient>】</bold></#B8860B> <white>이름표",
+            itemMeta -> {
+                itemMeta.lore(List.of(MiniMessage.miniMessage().deserialize(
+                        "<yellow>사실 이름표를 얻는 것보다 이름 짓는게 더 힘든 일입니다."
+                ).decoration(TextDecoration.ITALIC, false)));
+            }
+    ),
+
     // 상점: 경험치 1000EX 쿠폰
     SHOP_EXP_1000_COUPON(
             ItemCategory.SHOP,
