@@ -290,6 +290,19 @@ public enum Reward {
             }
     ),
 
+    // 칭호 : 어부/강태공
+    // 강태공은 이하 1개 항목과 함께 지급
+    FISHERMAN_REWARD(
+            ItemCategory.PREFIX,
+            Material.NAUTILUS_SHELL,
+            "<#B8860B><bold>【<gradient:#FFF9C4:#FFFFFF:#FFF9C4>보상</gradient>】</bold></#B8860B> <yellow>앵무조개 껍데기",
+            itemMeta -> {
+                itemMeta.lore(List.of(MiniMessage.miniMessage().deserialize(
+                        "<yellow>안에 소라게가 살고 있을지도 모릅니다 !"
+                ).decoration(TextDecoration.ITALIC, false)));
+            }
+    ),
+
     // 상점: 경험치 1000EX 쿠폰
     SHOP_EXP_1000_COUPON(
             ItemCategory.SHOP,
